@@ -3,8 +3,9 @@ import cv2
 
 def pixel_inspector(frame):
     height, width = frame.shape[:2]
-    pixel_color = frame[height//2, width//2]
+    pixel_color = frame[height // 2, width // 2]
     return pixel_color
+
 
 def start_camera():
     # Open the default webcam (1)
@@ -12,13 +13,11 @@ def start_camera():
     first_frame = True
 
     try:
-
         if not cap.isOpened():
             print("Error: Could not access the webcam.")
             return
 
         while True:
-
             ret, frame = cap.read()
 
             if not ret:
