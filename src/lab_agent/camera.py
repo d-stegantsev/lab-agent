@@ -1,10 +1,28 @@
+import os
 import cv2
+import numpy
+
+
+def central_pixel(frame):
+    height, width = frame.shape[:2]
+    center_y, center_x = height // 2, width // 2
+    return center_y, center_x
 
 
 def pixel_inspector(frame):
-    height, width = frame.shape[:2]
-    pixel_color = frame[height // 2, width // 2]
+    pixel_color = frame[central_pixel(frame)]
     return pixel_color
+
+
+def region_inspector(frame):
+    center_y, center_x = central_pixel(frame)
+    y1, y2 = center_y - 50, center_y + 50
+    x1, x2 = center_x - 50, center_x + 50
+    cropped_frame = frame[y1:y2, x1:x2]
+    cv2.imwrite("cropped_frame.png", cropped_frame)
+    array = cv2.imread("cropped_frame.png", cv2.IMREAD_COLOR)
+    os.remove("cropped_frame.png")
+    print(array)
 
 
 def start_camera():
@@ -24,7 +42,7 @@ def start_camera():
                 print("Error: No stream.")
                 break
 
-            if first_frame:
+            if first_frame == True:
                 print("Frame shape:", frame.shape)
                 first_frame = False
 
@@ -33,7 +51,9 @@ def start_camera():
             key = cv2.waitKey(1) # Wait for a key press to close the window
 
             if key == ord('q'):
-                print("Q pressed, exiting ...")
+                print(
+                    "Q pressed, exiting ..."
+                )
                 break
 
             if key == ord('c'):
@@ -41,6 +61,9 @@ def start_camera():
                 print(
                     f"Blue: {blue}\nGreen: {green}\nRed: {red}"
                 )
+
+            if key == ord('r'):
+                region_inspector(frame)
 
 
     except Exception as e:
