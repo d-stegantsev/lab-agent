@@ -16,3 +16,9 @@ venv/
 
 # Temporary files
 *.log
+
+# Packaging and distribution
+*.egg-info/
+*.egg
+build/
+dist/

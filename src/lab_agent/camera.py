@@ -24,7 +24,7 @@ def region_inspector(frame, region_size=100):
 
 def start_camera():
     # Open the default webcam (1)
-    cap = cv2.VideoCapture(1)
+    cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
     first_frame = True
 
     try:
@@ -74,8 +74,8 @@ def start_camera():
         print(f"Error: {e}")
 
     finally:
-        cv2.destroyAllWindows()
         cap.release()
+        cv2.destroyAllWindows()
 
 
 if __name__ == "__main__":
