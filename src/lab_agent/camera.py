@@ -15,15 +15,20 @@ def pixel_inspector(frame):
 
 def region_inspector(frame, region_size=100):
     center_y, center_x = get_center_coordinates(frame)
-    y1, y2 = center_y - 50, center_y + 50
-    x1, x2 = center_x - 50, center_x + 50
+    half_size = region_size // 2
+    y1, y2 = center_y - half_size, center_y + half_size
+    x1, x2 = center_x - half_size, center_x + half_size
     cropped_frame = frame[y1:y2, x1:x2]
+
+    if region_size % 2 != 0:
+        cropped_frame = frame[y1:(y2 + 1), x1:(x2 + 1)]
+
     region_color = numpy.mean(cropped_frame, axis=(0, 1))
     return region_color
 
 
 def start_camera():
-    # Open the default webcam (1)
+    # Open the default webcam (0)
     cap = cv2.VideoCapture(0, cv2.CAP_V4L2)
     first_frame = True
 
@@ -47,12 +52,14 @@ def start_camera():
 
             key = cv2.waitKey(1) # Wait for a key press to close the window
 
+            # quit
             if key == ord('q'):
                 print(
                     "Q pressed, exiting ..."
                 )
                 break
 
+            # pixel_inspector key
             elif key == ord('c'):
                 blue, green, red = pixel_inspector(frame)
                 print(
@@ -61,6 +68,7 @@ def start_camera():
                     f"Red: {red}"
                 )
 
+            # region_inspector key
             elif key == ord('r'):
                 blue, green, red = region_inspector(frame)
                 print(
@@ -68,7 +76,6 @@ def start_camera():
                     f"Average Green: {green}\n"
                     f"Average Red: {red}"
                 )
-
 
     except Exception as e:
         print(f"Error: {e}")
