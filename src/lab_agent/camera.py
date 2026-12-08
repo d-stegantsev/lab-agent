@@ -1,28 +1,25 @@
-import os
 import cv2
 import numpy
 
 
-def central_pixel(frame):
+def get_center_coordinates(frame):
     height, width = frame.shape[:2]
     center_y, center_x = height // 2, width // 2
     return center_y, center_x
 
 
 def pixel_inspector(frame):
-    pixel_color = frame[central_pixel(frame)]
+    pixel_color = frame[get_center_coordinates(frame)]
     return pixel_color
 
 
-def region_inspector(frame):
-    center_y, center_x = central_pixel(frame)
+def region_inspector(frame, region_size=100):
+    center_y, center_x = get_center_coordinates(frame)
     y1, y2 = center_y - 50, center_y + 50
     x1, x2 = center_x - 50, center_x + 50
     cropped_frame = frame[y1:y2, x1:x2]
-    cv2.imwrite("cropped_frame.png", cropped_frame)
-    array = cv2.imread("cropped_frame.png", cv2.IMREAD_COLOR)
-    os.remove("cropped_frame.png")
-    print(array)
+    region_color = numpy.mean(cropped_frame, axis=(0, 1))
+    return region_color
 
 
 def start_camera():
@@ -42,7 +39,7 @@ def start_camera():
                 print("Error: No stream.")
                 break
 
-            if first_frame == True:
+            if first_frame:
                 print("Frame shape:", frame.shape)
                 first_frame = False
 
@@ -56,14 +53,21 @@ def start_camera():
                 )
                 break
 
-            if key == ord('c'):
+            elif key == ord('c'):
                 blue, green, red = pixel_inspector(frame)
                 print(
-                    f"Blue: {blue}\nGreen: {green}\nRed: {red}"
+                    f"Blue: {blue}\n"
+                    f"Green: {green}\n"
+                    f"Red: {red}"
                 )
 
-            if key == ord('r'):
-                region_inspector(frame)
+            elif key == ord('r'):
+                blue, green, red = region_inspector(frame)
+                print(
+                    f"Average Blue: {blue}\n"
+                    f"Average Green: {green}\n"
+                    f"Average Red: {red}"
+                )
 
 
     except Exception as e:
