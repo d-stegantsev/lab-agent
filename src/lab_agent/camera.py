@@ -13,7 +13,10 @@ def pixel_inspector(frame):
     return pixel_color
 
 
-def region_inspector(frame, region_size=100):
+def region_inspector(frame, region_size= 200):
+    if region_size > frame.shape[0] or region_size < 1:
+        raise ValueError("Invalid region size")
+
     center_y, center_x = get_center_coordinates(frame)
     half_size = region_size // 2
     y1, y2 = center_y - half_size, center_y + half_size
