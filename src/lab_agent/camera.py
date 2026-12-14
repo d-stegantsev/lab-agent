@@ -13,7 +13,7 @@ def pixel_inspector(frame):
     return pixel_color
 
 
-def region_inspector(frame, region_size= 200):
+def region_size_calculator(frame, region_size= 200):
     if region_size > frame.shape[0] or region_size < 1:
         raise ValueError("Invalid region size")
 
@@ -25,7 +25,22 @@ def region_inspector(frame, region_size= 200):
 
     if region_size % 2 != 0:
         cropped_frame = frame[y1:(y2 + 1), x1:(x2 + 1)]
+    return cropped_frame
 
+
+def region_inspector(frame):
+    # if region_size > frame.shape[0] or region_size < 1:
+    #     raise ValueError("Invalid region size")
+    #
+    # center_y, center_x = get_center_coordinates(frame)
+    # half_size = region_size // 2
+    # y1, y2 = center_y - half_size, center_y + half_size
+    # x1, x2 = center_x - half_size, center_x + half_size
+    # cropped_frame = frame[y1:y2, x1:x2]
+    #
+    # if region_size % 2 != 0:
+    #     cropped_frame = frame[y1:(y2 + 1), x1:(x2 + 1)]
+    cropped_frame = region_size_calculator(frame)
     region_color = numpy.mean(cropped_frame, axis=(0, 1))
     return region_color
 
